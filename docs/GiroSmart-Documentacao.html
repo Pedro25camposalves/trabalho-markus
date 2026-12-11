@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<title>GiroSmart — Documentação técnica</title>
+<style>
+  :root {
+    --ink: #0f172a;
+    --muted: #475569;
+    --blue: #1e3a8a;
+    --blue-2: #1d4ed8;
+    --line: #e2e8f0;
+    --soft: #f8fafc;
+    --amber-bg: #fffbeb;
+    --amber: #92400e;
+    --green-bg: #ecfdf5;
+    --green: #065f46;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    color: var(--ink);
+    font-family: "Segoe UI", Calibri, Arial, sans-serif;
+    font-size: 11pt;
+    line-height: 1.5;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  @page {
+    size: A4;
+    margin: 16mm 14mm 16mm 14mm;
+    @top-left {
+      content: "GiroSmart  ·  Documentação técnica";
+      font-family: "Segoe UI", Calibri, Arial, sans-serif;
+      font-size: 8.5pt;
+      color: #64748b;
+    }
+    @top-right {
+      content: "Versão 1.0.0";
+      font-family: "Segoe UI", Calibri, Arial, sans-serif;
+      font-size: 8.5pt;
+      color: #64748b;
+    }
+    @bottom-right {
+      content: counter(page);
+      font-family: "Segoe UI", Calibri, Arial, sans-serif;
+      font-size: 9pt;
+      color: #64748b;
+    }
+  }
+
+  @page :first {
+    margin: 0;
+    @top-left { content: none; }
+    @top-right { content: none; }
+    @bottom-right { content: none; }
+  }
+
+  h1, h2, h3, h4 { line-height: 1.25; page-break-after: avoid; break-after: avoid; }
+  h1 {
+    font-size: 18pt;
+    color: var(--blue);
+    margin: 0 0 8px;
+    padding-bottom: 6px;
+    border-bottom: 2.5px solid var(--blue);
+  }
+  h2 {
+    font-size: 13.5pt;
+    color: var(--blue);
+    margin: 16px 0 6px;
+  }
+  h3 {
+    font-size: 11.5pt;
+    color: #1e293b;
+    margin: 12px 0 4px;
+  }
+  p { margin: 0 0 8px; }
+  ul, ol { margin: 4px 0 10px; padding-left: 18px; }
+  li { margin: 2px 0; }
+  strong { font-weight: 650; }
+  a { color: var(--blue-2); text-decoration: none; }
+
+  .cover {
+    height: 297mm;
+    background: #0b1f4d;
+    color: white;
+    padding: 28mm 20mm 18mm;
+    page-break-after: always;
+    break-after: page;
+    position: relative;
+  }
+  .cover .kicker {
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    font-size: 10pt;
+    color: #93c5fd;
+    margin-bottom: 18mm;
+  }
+  .cover h1 {
+    border: 0;
+    color: white;
+    font-size: 42pt;
+    margin: 0 0 6px;
+    padding: 0;
+    letter-spacing: -0.03em;
+  }
+  .cover .subtitle {
+    font-size: 16pt;
+    color: #dbeafe;
+    max-width: 150mm;
+    margin: 0 0 14mm;
+    font-weight: 400;
+  }
+  .cover .rule {
+    width: 42mm;
+    height: 3px;
+    background: #60a5fa;
+    margin: 0 0 10mm;
+  }
+  .meta {
+    display: table;
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8mm;
+  }
+  .meta div { display: table-row; }
+  .meta span {
+    display: table-cell;
+    padding: 3px 16px 3px 0;
+    font-size: 11pt;
+    color: #e2e8f0;
+  }
+  .meta span:first-child {
+    color: #93c5fd;
+    width: 42mm;
+    font-size: 9.5pt;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .cover .foot {
+    position: absolute;
+    left: 20mm;
+    right: 20mm;
+    bottom: 16mm;
+    border-top: 1px solid rgba(255,255,255,0.18);
+    padding-top: 6mm;
+    color: #bfdbfe;
+    font-size: 10pt;
+  }
+
+  .section { page-break-before: always; break-before: page; }
+  .section:first-of-type { page-break-before: auto; break-before: auto; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 6px 0 12px;
+    font-size: 9.4pt;
+  }
+  th, td {
+    border: 1px solid #dbe3ee;
+    padding: 4px 6px;
+    vertical-align: top;
+    text-align: left;
+  }
+  th {
+    background: #1e3a8a;
+    color: white;
+    font-weight: 600;
+  }
+  tr { break-inside: avoid; page-break-inside: avoid; }
+  tbody tr:nth-child(even) td { background: #f8fafc; }
+  code, .mono {
+    font-family: Consolas, "Cascadia Mono", "Courier New", monospace;
+    font-size: 9pt;
+  }
+  code {
+    background: #f1f5f9;
+    padding: 0 3px;
+    border-radius: 3px;
+  }
+  pre {
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-family: Consolas, "Cascadia Mono", "Courier New", monospace;
+    font-size: 8.6pt;
+    line-height: 1.4;
+    white-space: pre-wrap;
+    margin: 6px 0 12px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .note, .warn, .ok {
+    border-radius: 6px;
+    padding: 8px 10px;
+    margin: 8px 0 12px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    font-size: 10.2pt;
+  }
+  .note { background: #eff6ff; border-left: 4px solid #2563eb; }
+  .warn { background: var(--amber-bg); border-left: 4px solid #d97706; color: #451a03; }
+  .ok { background: var(--green-bg); border-left: 4px solid #059669; }
+  .note strong, .ok strong { color: inherit; }
+
+  .grid {
+    display: table;
+    width: 100%;
+    border-spacing: 8px 0;
+    margin: 6px 0 12px;
+  }
+  .grid .cell {
+    display: table-cell;
+    width: 25%;
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--blue);
+    padding: 8px;
+    vertical-align: top;
+    break-inside: avoid;
+  }
+  .grid .cell b { display: block; color: var(--blue); margin-bottom: 2px; font-size: 10pt; }
+  .grid .cell span { color: var(--muted); font-size: 9pt; }
+
+  .flow {
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 8px 10px;
+    margin: 6px 0 12px;
+    font-size: 10pt;
+  }
+  .toc { list-style: none; padding: 0; margin: 8px 0 0; }
+  .toc li {
+    border-bottom: 1px dotted #cbd5e1;
+    padding: 5px 0;
+  }
+  .toc .num { color: var(--blue); font-weight: 700; display: inline-block; width: 28px; }
+  .small { color: var(--muted); font-size: 9.5pt; }
+  .caption { color: var(--muted); font-size: 9pt; margin: -6px 0 12px; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div class="kicker">Documentação técnica</div>
+  <h1>GiroSmart</h1>
+  <p class="subtitle">Sistema de gestão de vendas e estoque para microempresas.</p>
+  <div class="rule"></div>
+  <div class="meta">
+    <div><span>Produto</span><span>GiroSmart Backend e Frontend</span></div>
+    <div><span>Versão</span><span>1.0.0</span></div>
+    <div><span>Pacote</span><span>com.girosmart</span></div>
+    <div><span>Data</span><span>Dezembro de 2026</span></div>
+    <div><span>Público</span><span>Desenvolvimento, operação e avaliação do sistema</span></div>
+  </div>
+  <div class="foot">
+    Aplicação web com API REST, autenticação por token e banco PostgreSQL.<br />
+    Este documento descreve o sistema como ele está implementado no repositório.
+  </div>
+</section>
+
+<section>
+  <h1>Sumário</h1>
+  <ol class="toc">
+    <li><span class="num">1</span> Apresentação</li>
+    <li><span class="num">2</span> Escopo funcional</li>
+    <li><span class="num">3</span> Arquitetura</li>
+    <li><span class="num">4</span> Tecnologias</li>
+    <li><span class="num">5</span> Organização do código</li>
+    <li><span class="num">6</span> Modelo de domínio</li>
+    <li><span class="num">7</span> Regras de negócio</li>
+    <li><span class="num">8</span> Fluxos principais</li>
+    <li><span class="num">9</span> Segurança e perfis</li>
+    <li><span class="num">10</span> Interface web</li>
+    <li><span class="num">11</span> API REST</li>
+    <li><span class="num">12</span> Banco de dados</li>
+    <li><span class="num">13</span> Relatórios</li>
+    <li><span class="num">14</span> Execução e implantação</li>
+    <li><span class="num">15</span> Tratamento de erros</li>
+    <li><span class="num">16</span> Dados iniciais</li>
+  </ol>
+  <p class="small" style="margin-top:14px;">A interface Swagger, gerada pelo SpringDoc, complementa a seção de API em <span class="mono">/api/swagger-ui.html</span>.</p>
+</section>
+
+<section class="section">
+  <h1>1. Apresentação</h1>
+  <p>O GiroSmart é um sistema de balcão para microempresas que vendem produtos físicos. Ele registra vendas, controla o saldo de cada produto, acompanha validade de lote, cadastra clientes e fornecedores e permite ao gerente repor estoque, validar notas fiscais de entrada e emitir um relatório de vendas em PDF.</p>
+  <p>O repositório está dividido em dois aplicativos que conversam por HTTP:</p>
+  <ul>
+    <li><strong>Backend</strong> (<span class="mono">girosmart-backend</span>): API REST em Java 21 com Spring Boot 3.4.1. Concentra regras de negócio, autenticação e persistência.</li>
+    <li><strong>Frontend</strong> (<span class="mono">girosmart-frontend</span>): interface em React 18, TypeScript e Tailwind CSS, servida pelo Vite em desenvolvimento e pelo Nginx na imagem Docker.</li>
+  </ul>
+  <p>O banco é PostgreSQL 16. O esquema é versionado pelo Flyway e o Hibernate apenas valida o modelo (<span class="mono">ddl-auto: validate</span>), sem alterar tabelas em tempo de execução.</p>
+
+  <h2>1.1 Problema que o sistema resolve</h2>
+  <p>Uma operação pequena precisa saber, no momento da venda, se há quantidade suficiente, qual preço cobrar, quem atendeu e como o cliente pagou. Depois da venda, o saldo precisa cair e o gerente precisa enxergar estoque baixo, lotes perto do vencimento e o faturamento do dia. O GiroSmart cobre esse ciclo: cadastro, venda com baixa, alerta e reposição.</p>
+
+  <h2>1.2 O que o sistema não faz</h2>
+  <ul>
+    <li>Não integra com a SEFAZ de verdade. A validação da chave de acesso é uma simulação: a chave é aceita quando tem 44 caracteres.</li>
+    <li>Não processa pagamento em adquirente, banco ou PIX real. As formas de pagamento são validadas localmente.</li>
+    <li>Não há cadastro público de usuários. Quem entra no sistema já é um funcionário ou gerente criado pelo gerente, ou um dos usuários gravados na carga inicial.</li>
+    <li>Não há suíte de testes automatizados versionada. O Maven declara Spring Boot Test, Spring Security Test e H2, mas o código-fonte não contém classes de teste.</li>
+  </ul>
+</section>
+
+<section class="section">
+  <h1>2. Escopo funcional</h1>
+  <p>Há dois papéis. O <strong>funcionário</strong> opera o balcão. O <strong>gerente</strong> faz tudo o que o funcionário faz e ainda administra catálogo, pessoas, compras e relatórios. A herança de domínio é <span class="mono">Gerente extends Funcionario</span>; a autorização usa a role <span class="mono">ROLE_GERENTE</span> ou <span class="mono">ROLE_FUNCIONARIO</span>.</p>
+
+  <table>
+    <thead>
+      <tr><th>Capacidade</th><th>Funcionário</th><th>Gerente</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Entrar no sistema e ver o próprio nome e papel</td><td>Sim</td><td>Sim</td></tr>
+      <tr><td>Registrar venda, consultar histórico e vendas de um cliente</td><td>Sim</td><td>Sim</td></tr>
+      <tr><td>Consultar produtos, estoque e lotes próximos do vencimento</td><td>Sim</td><td>Sim</td></tr>
+      <tr><td>Cadastrar, alterar e inativar clientes</td><td>Sim</td><td>Sim</td></tr>
+      <tr><td>Cadastrar, alterar e inativar produtos e categorias</td><td>Não</td><td>Sim</td></tr>
+      <tr><td>Fornecedores, notas fiscais de entrada e pedidos de compra</td><td>Não</td><td>Sim</td></tr>
+      <tr><td>Funcionários (incluir, alterar, ativar e desativar)</td><td>Não</td><td>Sim</td></tr>
+      <tr><td>Dashboard gerencial e PDF de vendas por período</td><td>Não</td><td>Sim</td></tr>
+    </tbody>
+  </table>
+  <p class="caption">A tela de Dashboard existe para os dois papéis, mas o endpoint <span class="mono">GET /api/relatorios/dashboard</span> exige role de gerente. Um funcionário autenticado é redirecionado para essa tela e a API responde 403.</p>
+
+  <h2>2.1 Requisitos atendidos pela implementação</h2>
+  <ol>
+    <li>Autenticar usuário ativo com login e senha e devolver um JWT.</li>
+    <li>Registrar uma venda com um ou mais itens, cliente identificado ou consumidor padrão, forma de pagamento e número de parcelas.</li>
+    <li>Recusar a venda quando não houver saldo, quando o pagamento for inválido ou quando não houver item válido. Nesses casos o estoque não muda.</li>
+    <li>Congelar o preço unitário do produto no item da venda.</li>
+    <li>Baixar o lote depois que o pagamento é confirmado e a venda é registrada.</li>
+    <li>Alertar estoque no mínimo ou abaixo dele, e lote vencido ou a até 5 dias do vencimento.</li>
+    <li>Manter um lote por produto, com quantidade, data de entrada e data de validade opcional.</li>
+    <li>Dar entrada de mercadoria por nota fiscal, somando quantidade ao lote quando um produto é informado na validação.</li>
+    <li>Controlar pedido ao fornecedor nos estados aberto, enviado, recebido e cancelado.</li>
+    <li>Gerar PDF de vendas de um intervalo de datas e guardar o registro do relatório emitido.</li>
+  </ol>
+</section>
+
+<section class="section">
+  <h1>3. Arquitetura</h1>
+  <p>A solução segue uma arquitetura em camadas no backend e uma SPA no frontend. O navegador nunca acessa o banco. Toda leitura e escrita passa pela API.</p>
+
+  <div class="grid">
+    <div class="cell"><b>Interface</b><span>React, rotas protegidas, Axios com Bearer token.</span></div>
+    <div class="cell"><b>API</b><span>Controllers REST, validação Bean Validation, DTOs de entrada e saída.</span></div>
+    <div class="cell"><b>Negócio</b><span>Services transacionais e objetos de domínio com as regras.</span></div>
+    <div class="cell"><b>Dados</b><span>Spring Data JPA, PostgreSQL e migrações Flyway.</span></div>
+  </div>
+
+  <h2>3.1 Comunicação</h2>
+  <ul>
+    <li>Em desenvolvimento, o Vite escuta a porta <strong>5173</strong> e encaminha <span class="mono">/api</span> para <span class="mono">http://localhost:8080</span>.</li>
+    <li>No Docker, o Nginx publica a porta <strong>5173</strong> do host (porta 80 do contêiner), serve o build estático e faz proxy de <span class="mono">/api/</span> para o serviço <span class="mono">backend:8080</span>.</li>
+    <li>O backend escuta a porta <strong>8080</strong>. O PostgreSQL escuta a porta <strong>5432</strong>.</li>
+    <li>O CORS libera as origens <span class="mono">http://localhost:5173</span> e <span class="mono">http://localhost:3000</span>, com credenciais e os métodos GET, POST, PUT, PATCH, DELETE e OPTIONS.</li>
+  </ul>
+
+  <h2>3.2 Contêineres</h2>
+  <p>O <span class="mono">docker-compose.yml</span> sobe três serviços: <span class="mono">db</span> (Postgres 16, volume <span class="mono">pgdata</span>, healthcheck <span class="mono">pg_isready</span>), <span class="mono">backend</span> (só inicia depois do banco saudável) e <span class="mono">frontend</span> (depende do backend). As credenciais e o segredo do JWT vêm de variáveis de ambiente, não ficam fixos no Compose.</p>
+
+  <h2>3.3 Padrões usados no código</h2>
+  <table>
+    <thead><tr><th>Padrão</th><th>Onde aparece</th></tr></thead>
+    <tbody>
+      <tr><td>Camadas Controller, Service, Repository</td><td>Todo o backend. O controller não acessa repositório.</td></tr>
+      <tr><td>DTO</td><td>Pacotes <span class="mono">dto.request</span> e <span class="mono">dto.response</span>. A entidade JPA não é o contrato HTTP.</td></tr>
+      <tr><td>Strategy e Factory</td><td><span class="mono">PagamentoValidator</span> e <span class="mono">PagamentoValidatorFactory</span>, uma estratégia por forma de pagamento.</td></tr>
+      <tr><td>Herança SINGLE_TABLE</td><td><span class="mono">Funcionario</span> e <span class="mono">Gerente</span> na mesma tabela, coluna <span class="mono">dtype</span>.</td></tr>
+      <tr><td>Tratamento global de exceções</td><td><span class="mono">GlobalExceptionHandler</span> traduz exceções de negócio em HTTP.</td></tr>
+      <tr><td>Filtro de autenticação</td><td><span class="mono">JwtAuthFilter</span> antes do filtro de usuário e senha do Spring Security.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="section">
+  <h1>4. Tecnologias</h1>
+  <table>
+    <thead><tr><th>Camada</th><th>Escolha</th><th>Função no projeto</th></tr></thead>
+    <tbody>
+      <tr><td>Linguagem do servidor</td><td>Java 21</td><td>Records para DTOs, switch para a fábrica de pagamento.</td></tr>
+      <tr><td>Framework</td><td>Spring Boot 3.4.1</td><td>Web, Data JPA, Security, Validation e Actuator.</td></tr>
+      <tr><td>Persistência</td><td>Hibernate + PostgreSQL 16</td><td>Mapeamento objeto-relacional e banco relacional.</td></tr>
+      <tr><td>Migração</td><td>Flyway</td><td>V1 esquema, V2 carga, V3 correção das senhas iniciais.</td></tr>
+      <tr><td>Segurança</td><td>Spring Security + JJWT 0.12.6</td><td>Sessão stateless, BCrypt e JWT HMAC.</td></tr>
+      <tr><td>Contrato da API</td><td>SpringDoc OpenAPI 2.7.0</td><td>Swagger UI em <span class="mono">/api/swagger-ui.html</span>.</td></tr>
+      <tr><td>PDF de vendas</td><td>OpenPDF 2.0.3</td><td>Relatório de vendas gerado no servidor.</td></tr>
+      <tr><td>Interface</td><td>React 18, TypeScript 5, Vite 6</td><td>SPA com React Router 7.</td></tr>
+      <tr><td>Estilo e ícones</td><td>Tailwind CSS 3, Lucide</td><td>Layout com barra lateral azul e ícones de navegação.</td></tr>
+      <tr><td>HTTP no cliente</td><td>Axios</td><td>Base <span class="mono">/api</span>, token e redirecionamento em 401.</td></tr>
+      <tr><td>Empacotamento</td><td>Maven, Docker, Nginx</td><td>JAR do backend e site estático do frontend.</td></tr>
+    </tbody>
+  </table>
+  <p>O Actuator expõe <span class="mono">health</span> e <span class="mono">info</span>. O detalhe de saúde fica visível. O log do pacote <span class="mono">com.girosmart</span> está em DEBUG.</p>
+</section>
+
+<section class="section">
+  <h1>5. Organização do código</h1>
+  <h2>5.1 Backend</h2>
+  <p>Raiz do código: <span class="mono">backend/src/main/java/com/girosmart</span>. A classe de arranque é <span class="mono">GiroSmartApplication</span>.</p>
+  <table>
+    <thead><tr><th>Pacote</th><th>Responsabilidade</th></tr></thead>
+    <tbody>
+      <tr><td><span class="mono">controller</span></td><td>Endpoints de autenticação, clientes, produtos, categorias, vendas, estoque, fornecedores, notas, pedidos, funcionários e relatórios.</td></tr>
+      <tr><td><span class="mono">service</span></td><td>Casos de uso transacionais. <span class="mono">VendaService</span> implementa o registro da venda.</td></tr>
+      <tr><td><span class="mono">service.payment</span></td><td>Validadores de dinheiro, crédito, débito e PIX.</td></tr>
+      <tr><td><span class="mono">domain</span></td><td>Entidades JPA e comportamento: calcular total, baixar estoque, mudar status do pedido.</td></tr>
+      <tr><td><span class="mono">domain.enums</span></td><td><span class="mono">FormaPagamento</span> e <span class="mono">StatusPedido</span>.</td></tr>
+      <tr><td><span class="mono">repository</span></td><td>Interfaces Spring Data JPA.</td></tr>
+      <tr><td><span class="mono">dto.request</span> / <span class="mono">dto.response</span></td><td>Contratos de entrada e saída, com anotações de validação.</td></tr>
+      <tr><td><span class="mono">security</span></td><td>Emissão e leitura do JWT, filtro e <span class="mono">UserDetailsService</span>.</td></tr>
+      <tr><td><span class="mono">config</span></td><td>Cadeia de segurança, CORS e OpenAPI.</td></tr>
+      <tr><td><span class="mono">exception</span></td><td>Exceções de negócio e o handler HTTP.</td></tr>
+    </tbody>
+  </table>
+  <p>Recursos: <span class="mono">backend/src/main/resources/application.yml</span> e <span class="mono">db/migration</span>. A imagem Docker usa Maven com Temurin 21 para compilar e um JRE 21 para executar o JAR.</p>
+
+  <h2>5.2 Frontend</h2>
+  <table>
+    <thead><tr><th>Pasta</th><th>Conteúdo</th></tr></thead>
+    <tbody>
+      <tr><td><span class="mono">src/pages</span></td><td>Login, Dashboard, Nova Venda, Histórico, Produtos, Estoque, Clientes, Fornecedores, Notas Fiscais, Pedidos, Funcionários e Relatórios.</td></tr>
+      <tr><td><span class="mono">src/components</span></td><td><span class="mono">Layout</span> (menu lateral), <span class="mono">ProtectedRoute</span> e <span class="mono">AlertBanner</span>.</td></tr>
+      <tr><td><span class="mono">src/contexts</span></td><td><span class="mono">AuthContext</span>: login, logout, token e flag <span class="mono">isGerente</span>.</td></tr>
+      <tr><td><span class="mono">src/api</span></td><td>Um módulo Axios por recurso, mais o cliente compartilhado.</td></tr>
+      <tr><td><span class="mono">src/types</span></td><td>Tipos TypeScript alinhados às respostas da API.</td></tr>
+    </tbody>
+  </table>
+  <p>O token fica em <span class="mono">localStorage</span> nas chaves <span class="mono">girosmart_token</span> e <span class="mono">girosmart_user</span>. Cada requisição envia <span class="mono">Authorization: Bearer</span>. Resposta 401 limpa o armazenamento e volta para <span class="mono">/login</span>.</p>
+</section>
+
+<section class="section">
+  <h1>6. Modelo de domínio</h1>
+  <p>O modelo gira em torno de produto, lote e venda. Quantidade e validade não ficam no produto: ficam no lote, em associação um para um. O preço de tabela fica no produto; o preço cobrado fica no item da venda.</p>
+
+  <h2>6.1 Entidades</h2>
+  <table>
+    <thead><tr><th>Entidade</th><th>Atributos principais</th><th>Comportamento relevante</th></tr></thead>
+    <tbody>
+      <tr><td>Funcionario</td><td>nome, login único, senha, ativo, createdAt</td><td><span class="mono">getRole()</span> devolve FUNCIONARIO. Associa a venda a si.</td></tr>
+      <tr><td>Gerente</td><td>herda funcionário e acrescenta nivelAcesso</td><td><span class="mono">getRole()</span> devolve GERENTE. Discriminador <span class="mono">GERENTE</span>.</td></tr>
+      <tr><td>Cliente</td><td>nome, cpf único opcional, telefone, ativo</td><td>Exclusão lógica por <span class="mono">ativo = false</span>. CPF duplicado é recusado.</td></tr>
+      <tr><td>Categoria</td><td>nome único</td><td>Cadastro, alteração e exclusão física. Exclusiva do gerente.</td></tr>
+      <tr><td>Produto</td><td>nome, descrição, precoVenda, estoqueMinimo, ativo, categoria</td><td><span class="mono">estoqueAtual()</span> lê o lote. <span class="mono">estoqueBaixo()</span> compara com o mínimo. Inativação lógica.</td></tr>
+      <tr><td>Lote</td><td>quantidade, dataValidade, dataEntrada, produto</td><td><span class="mono">baixarEstoque</span> e <span class="mono">estaProximoVencimento</span>.</td></tr>
+      <tr><td>Venda</td><td>dataHora, valorTotal, formaPagamento, parcelas, status, funcionário, cliente</td><td>Calcula total e parcela, confirma pagamento e registra com status CONCLUIDA.</td></tr>
+      <tr><td>ItemVenda</td><td>quantidade, precoUnitario, produto, venda</td><td>Subtotal = quantidade × preço unitário gravado na hora.</td></tr>
+      <tr><td>Fornecedor</td><td>nome, cnpj único, telefone, email, ativo</td><td>Cadastro do gerente.</td></tr>
+      <tr><td>NotaFiscalEntrada</td><td>numero, chaveAcesso única, dataEmissao, statusValidacaoSefaz, fornecedor</td><td><span class="mono">validarSefaz()</span> aceita chave com 44 caracteres.</td></tr>
+      <tr><td>PedidoFornecedor</td><td>dataPedido, status, observação, fornecedor, produtos</td><td>Máquina de estados ABERTO, ENVIADO, RECEBIDO, CANCELADO.</td></tr>
+      <tr><td>Relatorio</td><td>tipo, dataGeracao, periodoInicio, periodoFim, geradoPor</td><td>Persistido quando o PDF de vendas é emitido. Tipo usado: VENDAS.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>6.2 Relacionamentos</h2>
+  <table>
+    <thead><tr><th>De</th><th>Para</th><th>Cardinalidade</th><th>Como está mapeado</th></tr></thead>
+    <tbody>
+      <tr><td>Funcionario</td><td>Venda</td><td>1 para N</td><td><span class="mono">vendas.funcionario_id</span>, obrigatório.</td></tr>
+      <tr><td>Cliente</td><td>Venda</td><td>1 para N</td><td><span class="mono">vendas.cliente_id</span>, obrigatório. Sem cliente informado, usa o consumidor padrão.</td></tr>
+      <tr><td>Venda</td><td>ItemVenda</td><td>1 para N, composição</td><td>Cascade ALL e orphanRemoval. Item removido em cascata se a venda some.</td></tr>
+      <tr><td>ItemVenda</td><td>Produto</td><td>N para 1</td><td>Guarda o preço daquele momento, não um ponteiro vivo de preço.</td></tr>
+      <tr><td>Produto</td><td>Categoria</td><td>N para 1</td><td><span class="mono">categoria_id</span> obrigatório.</td></tr>
+      <tr><td>Produto</td><td>Lote</td><td>1 para 1</td><td><span class="mono">lotes.produto_id</span> único. O lote é criado no cadastro do produto.</td></tr>
+      <tr><td>Fornecedor</td><td>NotaFiscalEntrada</td><td>1 para N</td><td>Nota sempre tem fornecedor.</td></tr>
+      <tr><td>Fornecedor</td><td>PedidoFornecedor</td><td>1 para N</td><td>Pedido sempre tem fornecedor.</td></tr>
+      <tr><td>PedidoFornecedor</td><td>Produto</td><td>N para N</td><td>Tabela <span class="mono">pedido_produto</span>. Não há quantidade por item do pedido.</td></tr>
+      <tr><td>Funcionario</td><td>Relatorio</td><td>1 para N</td><td>Coluna <span class="mono">gerado_por</span>.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>6.3 Enumerações</h2>
+  <p><strong>FormaPagamento:</strong> DINHEIRO, CARTAO_CREDITO, CARTAO_DEBITO, PIX. Gravada como texto na coluna <span class="mono">forma_pagamento</span>.</p>
+  <p><strong>StatusPedido:</strong> ABERTO, ENVIADO, RECEBIDO, CANCELADO. Gravado como texto. O status da venda, por outro lado, é uma string; o fluxo de registro grava CONCLUIDA.</p>
+</section>
+
+<section class="section">
+  <h1>7. Regras de negócio</h1>
+
+  <h2>7.1 Estoque na venda (RN01)</h2>
+  <p>Antes de incluir um item, o sistema compara a quantidade pedida com <span class="mono">Produto.estoqueAtual()</span>. Se o saldo for menor, lança <span class="mono">EstoqueInsuficienteException</span> e a transação inteira é desfeita. A baixa propriamente dita só ocorre depois do pagamento aprovado e de <span class="mono">Venda.registrar()</span>, em <span class="mono">Lote.baixarEstoque</span>. Quantidade a baixar menor ou igual a zero, ou maior que o saldo, também é recusada.</p>
+
+  <h2>7.2 Estoque baixo (RN02)</h2>
+  <p>Depois da baixa, se a quantidade do lote for menor ou igual ao estoque mínimo do produto, a resposta da venda inclui um alerta. O mesmo critério alimenta o contador do dashboard. Produto sem lote, ou estoque mínimo negativo, deixa <span class="mono">estoqueBaixo()</span> em estado inválido.</p>
+
+  <h2>7.3 Validade (RN04)</h2>
+  <p><span class="mono">Lote.estaProximoVencimento(dias)</span> usa uma janela. No fluxo da venda e no dashboard a janela é de 5 dias. Data de validade nula significa produto não perecível e não gera alerta. Se a data já passou, o método retorna verdadeiro, porque dias restantes negativos também caem dentro da janela. A consulta <span class="mono">GET /api/estoque/vencendo</span> aceita outro número de dias; o padrão é 5.</p>
+
+  <h2>7.4 Pagamento</h2>
+  <p>A fábrica devolve um validador conforme a forma. Todos exigem valor total maior que zero.</p>
+  <table>
+    <thead><tr><th>Forma</th><th>Parcelas</th></tr></thead>
+    <tbody>
+      <tr><td>Dinheiro</td><td>Exatamente 1.</td></tr>
+      <tr><td>Cartão de débito</td><td>Exatamente 1.</td></tr>
+      <tr><td>PIX</td><td>Exatamente 1.</td></tr>
+      <tr><td>Cartão de crédito</td><td>De 1 a 12. Acima de 1, o domínio sabe calcular o valor da parcela com arredondamento half-up em duas casas.</td></tr>
+    </tbody>
+  </table>
+  <p><span class="mono">Venda.confirmarPagamento</span> repete a restrição: parcelamento só existe para crédito. Forma nula ou parcelas menores que 1 são rejeitadas. Se o validador ou a confirmação falham, a venda não é salva e o lote não é alterado.</p>
+
+  <h2>7.5 Cliente da venda</h2>
+  <p>O campo <span class="mono">clienteId</span> pode vir nulo. Nesse caso a venda usa o cliente cujo nome é exatamente <span class="mono">Consumidor não identificado</span>, inserido na carga inicial. Se esse registro não existir, o registro da venda falha.</p>
+
+  <h2>7.6 Preço e total</h2>
+  <p>O item nasce com o <span class="mono">precoVenda</span> atual do produto. Alterar o preço depois não reescreve vendas antigas. O total da venda é a soma dos subtotais e precisa ser maior que zero para <span class="mono">registrar()</span>. A venda também precisa ter ao menos um item.</p>
+
+  <h2>7.7 Nota fiscal de entrada</h2>
+  <ul>
+    <li>A chave de acesso não pode se repetir.</li>
+    <li>A validação simulada marca <span class="mono">statusValidacaoSefaz</span> somente quando a chave tem 44 caracteres.</li>
+    <li><span class="mono">registrarBaixa()</span> exige que essa validação já tenha ocorrido.</li>
+    <li>Se o corpo da validação trouxer <span class="mono">produtoId</span>, a quantidade informada é somada ao lote daquele produto. Se o lote ainda não existir, ele é criado. A data de validade enviada substitui a anterior.</li>
+  </ul>
+
+  <h2>7.8 Pedido ao fornecedor</h2>
+  <div class="flow">
+    ABERTO → enviar → ENVIADO → confirmar recebimento → RECEBIDO<br />
+    ABERTO ou ENVIADO → cancelar → CANCELADO<br />
+    RECEBIDO não pode ser cancelado. Enviar só vale a partir de ABERTO. Confirmar recebimento só vale a partir de ENVIADO.
+  </div>
+  <p>O pedido referencia produtos, mas não quantidades nem preços de compra. Confirmar o recebimento muda o status e não dá entrada no lote. A entrada de quantidade está no fluxo da nota fiscal.</p>
+
+  <h2>7.9 Cadastros</h2>
+  <ul>
+    <li>Login de funcionário é único. Senha nova é gravada com BCrypt e precisa ter ao menos 6 caracteres no contrato de entrada.</li>
+    <li>O campo <span class="mono">dtype</span> do cadastro decide a classe: <span class="mono">GERENTE</span> cria <span class="mono">Gerente</span>; qualquer outro valor cria <span class="mono">Funcionario</span>.</li>
+    <li>Funcionário inativo não autentica, porque o <span class="mono">UserDetails</span> respeita o flag <span class="mono">ativo</span>.</li>
+    <li>Produto novo sempre ganha um lote com a quantidade inicial e a validade enviadas. Quantidade inicial pode ser zero.</li>
+    <li>Excluir produto ou cliente não apaga a linha: marca <span class="mono">ativo = false</span>. Excluir categoria remove o registro.</li>
+    <li>Nome de categoria é único. Preço de venda precisa ser no mínimo 0,01. Estoque mínimo não pode ser negativo.</li>
+  </ul>
+</section>
+
+<section class="section">
+  <h1>8. Fluxos principais</h1>
+
+  <h2>8.1 Entrar no sistema</h2>
+  <ol>
+    <li>A tela de login envia <span class="mono">POST /api/auth/login</span> com login e senha.</li>
+    <li><span class="mono">AuthService</span> autentica pelo <span class="mono">AuthenticationManager</span>. A senha é conferida com BCrypt.</li>
+    <li>O token JWT leva o login no subject e os claims <span class="mono">id</span> e <span class="mono">role</span>. A validade padrão é 86.400.000 ms, isto é, 24 horas, configurável por <span class="mono">JWT_EXPIRATION</span>.</li>
+    <li>A resposta devolve token, tipo Bearer, id, nome, login e role. O frontend guarda token e usuário e libera as rotas.</li>
+  </ol>
+  <pre>{
+  "login": "gerente",
+  "senha": "gerente123"
+}</pre>
+
+  <h2>8.2 Registrar venda</h2>
+  <p>Implementado em <span class="mono">VendaService.registrarVenda</span>. O funcionário da venda é o usuário do token, não um id enviado pelo cliente.</p>
+  <ol>
+    <li>Carrega o funcionário pelo login autenticado.</li>
+    <li>Carrega o cliente pelo id ou o consumidor padrão.</li>
+    <li>Cria a venda e percorre os itens. Para cada um, busca o produto, confere o estoque e cria o item com o preço vigente.</li>
+    <li>Recusa venda sem itens.</li>
+    <li>Calcula o valor total. Se for crédito com mais de uma parcela, calcula também o valor da parcela para o log.</li>
+    <li>Valida o pagamento pela estratégia da forma escolhida e confirma o pagamento na venda.</li>
+    <li>Marca a venda como registrada, persiste venda e itens e baixa cada lote.</li>
+    <li>Monta a lista de alertas de estoque baixo e de vencimento e devolve <span class="mono">VendaResponse</span>.</li>
+  </ol>
+  <pre>{
+  "clienteId": null,
+  "itens": [
+    { "produtoId": 1, "quantidade": 2 }
+  ],
+  "formaPagamento": "PIX",
+  "parcelas": 1
+}</pre>
+  <p>Uma venda em crédito parcelado usa <span class="mono">"formaPagamento": "CARTAO_CREDITO"</span> e <span class="mono">"parcelas": 3</span>, por exemplo. O corpo precisa de ao menos um item, quantidade mínima 1 e forma de pagamento preenchida.</p>
+
+  <h2>8.3 Repor estoque pela nota</h2>
+  <ol>
+    <li>O gerente cadastra a nota com número, chave, data de emissão e fornecedor.</li>
+    <li>Chama a validação do id da nota. A chave de 44 caracteres aprova a simulação de SEFAZ.</li>
+    <li>Com produto, quantidade e validade no mesmo corpo, o lote daquele produto aumenta.</li>
+  </ol>
+
+  <h2>8.4 Pedido de compra</h2>
+  <ol>
+    <li>O gerente cria o pedido com fornecedor, lista de ids de produto e observação opcional. O status nasce ABERTO.</li>
+    <li>Envia a solicitação (ENVIADO).</li>
+    <li>Confirma o recebimento (RECEBIDO) ou cancela enquanto o pedido não tiver sido recebido.</li>
+  </ol>
+
+  <h2>8.5 Relatório de vendas</h2>
+  <p>O gerente informa data inicial e data final. O serviço busca vendas cujo <span class="mono">dataHora</span> está entre o início daquele dia e 23:59:59 da data final, grava um <span class="mono">Relatorio</span> do tipo VENDAS ligado ao gerente e devolve o PDF. O frontend baixa o arquivo <span class="mono">relatorio-vendas-{inicio}-{fim}.pdf</span>.</p>
+</section>
+
+<section class="section">
+  <h1>9. Segurança e perfis</h1>
+  <p>A API é stateless. CSRF está desligado porque não há sessão por cookie: cada chamada protegida traz o JWT. Senhas nunca são comparadas em texto puro. O filtro lê o header Authorization, valida a assinatura e a expiração e monta a autenticação com a role do token.</p>
+
+  <h2>9.1 Rotas públicas</h2>
+  <ul>
+    <li><span class="mono">/api/auth/**</span> — login.</li>
+    <li><span class="mono">/api/v3/api-docs/**</span>, <span class="mono">/api/swagger-ui/**</span> e <span class="mono">/api/swagger-ui.html</span> — documentação OpenAPI.</li>
+    <li><span class="mono">/actuator/**</span> — saúde e informações.</li>
+  </ul>
+  <div class="warn">Swagger e Actuator estão liberados sem autenticação. Em um ambiente exposto, isso mostra o contrato da API e o estado de saúde. O segredo <span class="mono">JWT_SECRET</span> precisa ter tamanho suficiente para HMAC-SHA (a chave é derivada dos bytes UTF-8 da string) e não deve permanecer no valor padrão de desenvolvimento.</div>
+
+  <h2>9.2 Autorização</h2>
+  <p>Tudo o que não é público exige usuário autenticado. Além disso, estas rotas exigem <span class="mono">ROLE_GERENTE</span>, seja pelo <span class="mono">SecurityFilterChain</span>, seja por <span class="mono">@PreAuthorize</span>:</p>
+  <ul>
+    <li>Qualquer método em categorias, fornecedores, notas fiscais, pedidos e relatórios (incluindo o dashboard).</li>
+    <li>POST, PUT e DELETE de produtos. GET de produtos permanece autenticado para os dois papéis.</li>
+    <li>Todo o recurso de funcionários, inclusive GET e PATCH de ativação.</li>
+  </ul>
+  <p>No frontend, <span class="mono">ProtectedRoute</span> manda quem não está autenticado para <span class="mono">/login</span>. Rotas com <span class="mono">gerenteOnly</span> mandam o funcionário de volta ao dashboard. O menu lateral esconde os itens exclusivos do gerente.</p>
+
+  <h2>9.3 O que cada papel enxerga no menu</h2>
+  <p><strong>Ambos:</strong> Dashboard, Nova Venda, Histórico de Vendas, Produtos, Estoque, Clientes.</p>
+  <p><strong>Somente gerente:</strong> Fornecedores, Notas Fiscais, Pedidos, Funcionários, Relatórios.</p>
+</section>
+
+<section class="section">
+  <h1>10. Interface web</h1>
+  <p>A aplicação abre em <span class="mono">/</span> e redireciona para <span class="mono">/dashboard</span>. Rotas desconhecidas também caem no dashboard. O layout é uma barra lateral fixa em azul escuro, com o nome GiroSmart, o item ativo em destaque e, no rodapé, a inicial do usuário, o papel e o botão Sair.</p>
+
+  <table>
+    <thead><tr><th>Rota</th><th>Tela</th><th>Uso</th></tr></thead>
+    <tbody>
+      <tr><td><span class="mono">/login</span></td><td>Login</td><td>Informar login e senha.</td></tr>
+      <tr><td><span class="mono">/dashboard</span></td><td>Dashboard</td><td>Vendas do dia, total do dia, produtos com estoque baixo, lotes perto do vencimento e faixa de alertas. Atalho para nova venda.</td></tr>
+      <tr><td><span class="mono">/vendas/nova</span></td><td>Nova venda</td><td>Montar itens, escolher cliente e pagamento e concluir.</td></tr>
+      <tr><td><span class="mono">/vendas</span></td><td>Histórico</td><td>Listar vendas já registradas.</td></tr>
+      <tr><td><span class="mono">/produtos</span></td><td>Produtos</td><td>Consulta para todos. Inclusão, edição e inativação para o gerente.</td></tr>
+      <tr><td><span class="mono">/estoque</span></td><td>Estoque</td><td>Saldos, validade e lotes na janela de vencimento.</td></tr>
+      <tr><td><span class="mono">/clientes</span></td><td>Clientes</td><td>Cadastro, edição e inativação.</td></tr>
+      <tr><td><span class="mono">/fornecedores</span></td><td>Fornecedores</td><td>Cadastro de quem emite a nota e recebe o pedido.</td></tr>
+      <tr><td><span class="mono">/notas-fiscais</span></td><td>Notas fiscais</td><td>Lançar NF-e de entrada e validar para dar entrada no lote.</td></tr>
+      <tr><td><span class="mono">/pedidos</span></td><td>Pedidos</td><td>Abrir, enviar, receber ou cancelar pedido.</td></tr>
+      <tr><td><span class="mono">/funcionarios</span></td><td>Funcionários</td><td>Criar gerente ou funcionário, alterar dados e ativar ou desativar.</td></tr>
+      <tr><td><span class="mono">/relatorios</span></td><td>Relatórios</td><td>Escolher o período e baixar o PDF de vendas.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>10.1 Indicadores do dashboard</h2>
+  <p>A resposta <span class="mono">DashboardResponse</span> traz <span class="mono">vendasHoje</span>, <span class="mono">totalHoje</span>, <span class="mono">produtosComEstoqueBaixo</span>, <span class="mono">lotesProximosVencimento</span> e uma lista de textos de alerta. O dia é calculado a partir da meia-noite local do servidor. Total nulo vira zero.</p>
+</section>
+
+<section class="section">
+  <h1>11. API REST</h1>
+  <p>Prefixo comum: <span class="mono">/api</span>. Corpos JSON. Datas de filtro no formato ISO (<span class="mono">yyyy-MM-dd</span>). Onde a tabela diz “autenticado”, funcionário e gerente passam. Onde diz “gerente”, a role é obrigatória. Códigos usuais: 200 consulta ou alteração, 201 criação, 204 sem corpo (inativação ou mudança de flag).</p>
+
+  <h2>11.1 Autenticação</h2>
+  <table>
+    <thead><tr><th>Método</th><th>Caminho</th><th>Acesso</th><th>Efeito</th></tr></thead>
+    <tbody>
+      <tr><td>POST</td><td><span class="mono">/api/auth/login</span></td><td>Público</td><td>Devolve JWT e dados do usuário.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>11.2 Vendas, estoque e catálogo de consulta</h2>
+  <table>
+    <thead><tr><th>Método</th><th>Caminho</th><th>Acesso</th><th>Efeito</th></tr></thead>
+    <tbody>
+      <tr><td>GET</td><td><span class="mono">/api/vendas</span></td><td>Autenticado</td><td>Lista vendas.</td></tr>
+      <tr><td>GET</td><td><span class="mono">/api/vendas/{id}</span></td><td>Autenticado</td><td>Detalhe de uma venda.</td></tr>
+      <tr><td>GET</td><td><span class="mono">/api/vendas/cliente/{clienteId}</span></td><td>Autenticado</td><td>Vendas daquele cliente.</td></tr>
+      <tr><td>POST</td><td><span class="mono">/api/vendas</span></td><td>Autenticado</td><td>Registra a venda do usuário logado.</td></tr>
+      <tr><td>GET</td><td><span class="mono">/api/estoque</span></td><td>Autenticado</td><td>Lista lotes.</td></tr>
+      <tr><td>GET</td><td><span class="mono">/api/estoque/vencendo?dias=5</span></td><td>Autenticado</td><td>Lotes na janela informada.</td></tr>
+      <tr><td>GET</td><td><span class="mono">/api/estoque/produto/{produtoId}</span></td><td>Autenticado</td><td>Lote de um produto.</td></tr>
+      <tr><td>GET</td><td><span class="mono">/api/produtos</span></td><td>Autenticado</td><td>Lista produtos com lote e categoria.</td></tr>
+      <tr><td>GET</td><td><span class="mono">/api/produtos/{id}</span></td><td>Autenticado</td><td>Um produto.</td></tr>
+      <tr><td>GET</td><td><span class="mono">/api/produtos/categoria/{categoriaId}</span></td><td>Autenticado</td><td>Produtos da categoria.</td></tr>
+      <tr><td>POST</td><td><span class="mono">/api/produtos</span></td><td>Gerente</td><td>Cria produto e lote inicial.</td></tr>
+      <tr><td>PUT</td><td><span class="mono">/api/produtos/{id}</span></td><td>Gerente</td><td>Atualiza dados de catálogo. Não reescreve a quantidade do lote.</td></tr>
+      <tr><td>DELETE</td><td><span class="mono">/api/produtos/{id}</span></td><td>Gerente</td><td>Inativa o produto.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>11.3 Clientes</h2>
+  <table>
+    <thead><tr><th>Método</th><th>Caminho</th><th>Acesso</th><th>Efeito</th></tr></thead>
+    <tbody>
+      <tr><td>GET</td><td><span class="mono">/api/clientes</span> e <span class="mono">/api/clientes/{id}</span></td><td>Autenticado</td><td>Lista ou busca.</td></tr>
+      <tr><td>POST</td><td><span class="mono">/api/clientes</span></td><td>Autenticado</td><td>Cadastra. Nome obrigatório. CPF, se enviado e já existente, é recusado.</td></tr>
+      <tr><td>PUT</td><td><span class="mono">/api/clientes/{id}</span></td><td>Autenticado</td><td>Altera nome, CPF e telefone.</td></tr>
+      <tr><td>DELETE</td><td><span class="mono">/api/clientes/{id}</span></td><td>Autenticado</td><td>Inativa.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>11.4 Operação do gerente</h2>
+  <table>
+    <thead><tr><th>Método</th><th>Caminho</th><th>Efeito</th></tr></thead>
+    <tbody>
+      <tr><td>GET, POST</td><td><span class="mono">/api/categorias</span></td><td>Lista ou cria categoria.</td></tr>
+      <tr><td>PUT, DELETE</td><td><span class="mono">/api/categorias/{id}</span></td><td>Renomeia ou apaga.</td></tr>
+      <tr><td>GET</td><td><span class="mono">/api/fornecedores</span> e <span class="mono">/{id}</span></td><td>Consulta.</td></tr>
+      <tr><td>POST, PUT, DELETE</td><td><span class="mono">/api/fornecedores</span> e <span class="mono">/{id}</span></td><td>Cria, altera ou inativa o fornecedor.</td></tr>
+      <tr><td>GET, POST</td><td><span class="mono">/api/notas-fiscais</span></td><td>Lista ou cadastra NF-e.</td></tr>
+      <tr><td>POST</td><td><span class="mono">/api/notas-fiscais/{id}/validar</span></td><td>Valida a chave e, se houver produto, soma ao lote.</td></tr>
+      <tr><td>GET</td><td><span class="mono">/api/pedidos</span> e <span class="mono">/{id}</span></td><td>Consulta pedidos.</td></tr>
+      <tr><td>POST</td><td><span class="mono">/api/pedidos</span></td><td>Abre pedido.</td></tr>
+      <tr><td>PATCH</td><td><span class="mono">/api/pedidos/{id}/enviar</span></td><td>ABERTO para ENVIADO.</td></tr>
+      <tr><td>PATCH</td><td><span class="mono">/api/pedidos/{id}/receber</span></td><td>ENVIADO para RECEBIDO.</td></tr>
+      <tr><td>PATCH</td><td><span class="mono">/api/pedidos/{id}/cancelar</span></td><td>Cancela se ainda não foi recebido.</td></tr>
+      <tr><td>GET</td><td><span class="mono">/api/funcionarios</span> e <span class="mono">/{id}</span></td><td>Consulta.</td></tr>
+      <tr><td>POST, PUT</td><td><span class="mono">/api/funcionarios</span> e <span class="mono">/{id}</span></td><td>Cria ou atualiza. Senha é regravada com hash quando enviada.</td></tr>
+      <tr><td>PATCH</td><td><span class="mono">/api/funcionarios/{id}/ativo?ativo=true|false</span></td><td>Ativa ou desativa o acesso.</td></tr>
+      <tr><td>GET</td><td><span class="mono">/api/relatorios/dashboard</span></td><td>Indicadores do dia e alertas.</td></tr>
+      <tr><td>GET</td><td><span class="mono">/api/relatorios/vendas?inicio=&amp;fim=</span></td><td>PDF do período. Também grava o relatório.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>11.5 Exemplo de produto</h2>
+  <pre>{
+  "nome": "Tinta Acrílica 18L",
+  "descricao": "Tinta acrílica premium",
+  "precoVenda": 185.00,
+  "estoqueMinimo": 5,
+  "categoriaId": 1,
+  "quantidadeInicial": 10,
+  "dataValidade": null
+}</pre>
+
+  <h2>11.6 Cabeçalhos úteis</h2>
+  <p>Depois do login, as chamadas protegidas usam <span class="mono">Authorization: Bearer {token}</span> e <span class="mono">Content-Type: application/json</span>. O PDF de vendas volta como <span class="mono">application/pdf</span> com <span class="mono">Content-Disposition: attachment</span>.</p>
+</section>
+
+<section class="section">
+  <h1>12. Banco de dados</h1>
+  <p>O Flyway aplica os scripts em <span class="mono">classpath:db/migration</span> com <span class="mono">baseline-on-migrate</span>. O dialeto é PostgreSQL. SQL formatado pode aparecer no log do Hibernate, mas <span class="mono">show-sql</span> está desligado.</p>
+
+  <h2>12.1 Migrações</h2>
+  <table>
+    <thead><tr><th>Versão</th><th>Arquivo</th><th>Conteúdo</th></tr></thead>
+    <tbody>
+      <tr><td>V1</td><td><span class="mono">V1__schema.sql</span></td><td>Tabelas, chaves, unicidades e índices.</td></tr>
+      <tr><td>V2</td><td><span class="mono">V2__seed.sql</span></td><td>Categorias, usuários, cliente padrão, cinco produtos com lotes e um fornecedor.</td></tr>
+      <tr><td>V3</td><td><span class="mono">V3__fix_seed_passwords.sql</span></td><td>Substitui o hash das senhas de gerente e funcionário para bater com as senhas documentadas na carga.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>12.2 Tabelas</h2>
+  <p><span class="mono">funcionarios</span> (inclui <span class="mono">dtype</span> e <span class="mono">nivel_acesso</span>), <span class="mono">clientes</span>, <span class="mono">categorias</span>, <span class="mono">produtos</span>, <span class="mono">lotes</span>, <span class="mono">vendas</span>, <span class="mono">itens_venda</span>, <span class="mono">fornecedores</span>, <span class="mono">notas_fiscais_entrada</span>, <span class="mono">pedidos_fornecedor</span>, <span class="mono">pedido_produto</span> e <span class="mono">relatorios</span>.</p>
+  <p>Índices de apoio: data e participantes da venda, produto do lote e venda/produto dos itens. Itens são apagados em cascata com a venda. Linhas de <span class="mono">pedido_produto</span> são apagadas em cascata com o pedido. Valores monetários usam <span class="mono">NUMERIC(10,2)</span>.</p>
+
+  <h2>12.3 Conexão</h2>
+  <p>URL padrão de desenvolvimento, quando a variável não é informada: <span class="mono">jdbc:postgresql://localhost:5432/girosmart</span>, usuário e senha <span class="mono">girosmart</span> / <span class="mono">girosmart123</span>. No Compose, a URL aponta para o host <span class="mono">db</span> e usa <span class="mono">POSTGRES_DB</span>, <span class="mono">POSTGRES_USER</span> e <span class="mono">POSTGRES_PASSWORD</span>.</p>
+</section>
+
+<section class="section">
+  <h1>13. Relatórios</h1>
+  <p>Há dois produtos de informação, ambos no <span class="mono">RelatorioService</span> e restritos ao gerente.</p>
+  <ul>
+    <li><strong>Dashboard.</strong> Agregados do dia corrente mais a contagem de produtos em estoque baixo e de lotes com vencimento em até cinco dias. Não grava linha em <span class="mono">relatorios</span>.</li>
+    <li><strong>PDF de vendas.</strong> Documento A4 intitulado “GiroSmart — Relatório de Vendas”, com o período no cabeçalho. Cada venda mostra id, data e hora, cliente, itens (nome, quantidade, preço e subtotal), total, forma de pagamento e parcelas quando houver mais de uma. No fim, o total do período. Período vazio gera o texto de que nenhuma venda foi encontrada. A emissão fica registrada com o funcionário que chamou o endpoint.</li>
+  </ul>
+  <p>O PDF é montado em memória com OpenPDF e devolvido em bytes. Não é gravado em disco pelo servidor.</p>
+</section>
+
+<section class="section">
+  <h1>14. Execução e implantação</h1>
+
+  <h2>14.1 Pré-requisitos locais</h2>
+  <ul>
+    <li>JDK 21 e Maven, para o backend.</li>
+    <li>Node.js 20, compatível com o estágio de build da imagem do frontend.</li>
+    <li>PostgreSQL 16 acessível em <span class="mono">localhost:5432</span>, com o banco e o usuário esperados pelo <span class="mono">application.yml</span> ou pelas variáveis.</li>
+    <li>Docker e Docker Compose, se a subida for por contêiner.</li>
+  </ul>
+
+  <h2>14.2 Variáveis de ambiente</h2>
+  <table>
+    <thead><tr><th>Variável</th><th>Uso</th></tr></thead>
+    <tbody>
+      <tr><td><span class="mono">POSTGRES_DB</span></td><td>Nome do banco no Compose e na URL JDBC do backend.</td></tr>
+      <tr><td><span class="mono">POSTGRES_USER</span></td><td>Usuário do Postgres.</td></tr>
+      <tr><td><span class="mono">POSTGRES_PASSWORD</span></td><td>Senha do Postgres.</td></tr>
+      <tr><td><span class="mono">SPRING_DATASOURCE_URL</span></td><td>JDBC. No Compose aponta para <span class="mono">db:5432</span>.</td></tr>
+      <tr><td><span class="mono">SPRING_DATASOURCE_USERNAME</span></td><td>Usuário JDBC.</td></tr>
+      <tr><td><span class="mono">SPRING_DATASOURCE_PASSWORD</span></td><td>Senha JDBC.</td></tr>
+      <tr><td><span class="mono">JWT_SECRET</span></td><td>Segredo HMAC. Trocar fora da máquina de desenvolvimento.</td></tr>
+      <tr><td><span class="mono">JWT_EXPIRATION</span></td><td>Validade do token em milissegundos. Padrão 86400000.</td></tr>
+    </tbody>
+  </table>
+  <p>O arquivo <span class="mono">.env</span> está no <span class="mono">.gitignore</span>. O Compose lê essas variáveis do ambiente do projeto. Um exemplo mínimo:</p>
+  <pre>POSTGRES_DB=girosmart
+POSTGRES_USER=girosmart
+POSTGRES_PASSWORD=girosmart123
+JWT_SECRET=substitua-por-um-segredo-longo-de-pelo-menos-32-bytes
+JWT_EXPIRATION=86400000</pre>
+
+  <h2>14.3 Subir com Docker</h2>
+  <p>Na raiz do repositório, com o <span class="mono">.env</span> preenchido:</p>
+  <pre>docker compose up --build</pre>
+  <p>Depois da subida saudável do Postgres, o Flyway cria o esquema e a carga. A interface fica em <span class="mono">http://localhost:5173</span>. A API fica em <span class="mono">http://localhost:8080</span>. Saúde: <span class="mono">http://localhost:8080/actuator/health</span>. Swagger: <span class="mono">http://localhost:8080/api/swagger-ui.html</span>.</p>
+  <p>Os Dockerfiles aceitam certificados extras em <span class="mono">backend/certs</span> e <span class="mono">frontend/certs</span> (<span class="mono">.pem</span> ou <span class="mono">.crt</span>) para ambientes em que um antivírus inspeciona HTTPS na hora do build. A pasta pode conter apenas um marcador vazio.</p>
+
+  <h2>14.4 Subir sem Docker</h2>
+  <ol>
+    <li>Criar o banco e o usuário no PostgreSQL local.</li>
+    <li>No diretório <span class="mono">backend</span>, executar <span class="mono">mvn spring-boot:run</span>. Na primeira subida o Flyway aplica V1, V2 e V3.</li>
+    <li>No diretório <span class="mono">frontend</span>, executar <span class="mono">npm install</span> e <span class="mono">npm run dev</span>.</li>
+    <li>Abrir <span class="mono">http://localhost:5173</span>.</li>
+  </ol>
+  <p><span class="mono">npm run build</span> gera o estático em <span class="mono">frontend/dist</span> (TypeScript e depois Vite). <span class="mono">npm run preview</span> serve esse build localmente.</p>
+
+  <h2>14.5 Portas</h2>
+  <table>
+    <thead><tr><th>Serviço</th><th>Porta no host</th><th>Observação</th></tr></thead>
+    <tbody>
+      <tr><td>Frontend</td><td>5173</td><td>Vite no modo dev; Nginx no Compose.</td></tr>
+      <tr><td>Backend</td><td>8080</td><td>API, Swagger e Actuator.</td></tr>
+      <tr><td>PostgreSQL</td><td>5432</td><td>Volume nomeado <span class="mono">pgdata</span> no Compose.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="section">
+  <h1>15. Tratamento de erros</h1>
+  <p><span class="mono">GlobalExceptionHandler</span> responde JSON com <span class="mono">timestamp</span>, <span class="mono">status</span>, <span class="mono">error</span> e <span class="mono">message</span>. Falha de validação de campos usa o status 400 e um mapa <span class="mono">campos</span> em vez da mensagem única.</p>
+  <table>
+    <thead><tr><th>Situação</th><th>HTTP</th><th>error</th></tr></thead>
+    <tbody>
+      <tr><td>Registro inexistente</td><td>404</td><td>Recurso não encontrado</td></tr>
+      <tr><td>Saldo insuficiente</td><td>422</td><td>Estoque insuficiente</td></tr>
+      <tr><td>Regra de negócio (chave duplicada, login duplicado, pagamento recusado, NF inválida)</td><td>422</td><td>Regra de negócio violada</td></tr>
+      <tr><td>Pagamento incoerente (parcelas, valor, forma nula)</td><td>400</td><td>Pagamento inválido</td></tr>
+      <tr><td>Argumento ilegal</td><td>400</td><td>Argumento inválido</td></tr>
+      <tr><td>Transição de estado inválida no pedido, ou venda sem condição de registrar</td><td>409</td><td>Estado inválido</td></tr>
+      <tr><td>Login ou senha incorretos</td><td>401</td><td>Credenciais inválidas</td></tr>
+      <tr><td>Papel sem permissão</td><td>403</td><td>Acesso negado</td></tr>
+      <tr><td>Bean Validation</td><td>400</td><td>Validação falhou</td></tr>
+      <tr><td>Qualquer outra exceção</td><td>500</td><td>Erro interno</td></tr>
+    </tbody>
+  </table>
+  <p>O servidor está configurado para incluir a mensagem de erro e os erros de binding na resposta. Isso ajuda no desenvolvimento e também expõe o texto da exceção no 500.</p>
+  <div class="ok"><strong>Garantia da venda.</strong> Registro, baixa de estoque e alertas acontecem na mesma transação. Estoque insuficiente, pagamento inválido ou falha no meio do caminho desfaz a venda e não deixa saldo pela metade.</div>
+</section>
+
+<section class="section">
+  <h1>16. Dados iniciais</h1>
+  <p>A carga serve para abrir o sistema e experimentar o balcão sem cadastrar tudo à mão. As senhas abaixo são as da migração V3, só para ambiente de demonstração.</p>
+
+  <h2>16.1 Usuários</h2>
+  <table>
+    <thead><tr><th>Nome na carga</th><th>Login</th><th>Senha</th><th>Papel</th></tr></thead>
+    <tbody>
+      <tr><td>Markus Abreu</td><td>gerente</td><td>gerente123</td><td>GERENTE, nível de acesso TOTAL</td></tr>
+      <tr><td>Carlos Silva</td><td>funcionario</td><td>func123</td><td>FUNCIONARIO</td></tr>
+    </tbody>
+  </table>
+
+  <h2>16.2 Catálogo de exemplo</h2>
+  <p>Categorias: Tintas, Construção e Químicos. Cliente padrão: Consumidor não identificado, sem CPF. Fornecedor: Tintas Brasil Ltda, CNPJ 12.345.678/0001-90.</p>
+  <table>
+    <thead><tr><th>Produto</th><th>Preço</th><th>Mínimo</th><th>Quantidade inicial</th><th>Validade</th></tr></thead>
+    <tbody>
+      <tr><td>Tinta Acrílica 18L</td><td>185,00</td><td>5</td><td>10</td><td>Não perecível</td></tr>
+      <tr><td>Massa Corrida 15kg</td><td>32,00</td><td>10</td><td>25</td><td>Não perecível</td></tr>
+      <tr><td>Cimento CP-II 50kg</td><td>35,00</td><td>20</td><td>50</td><td>30 dias após a carga</td></tr>
+      <tr><td>Rolo de Lã 23cm</td><td>50,00</td><td>15</td><td>30</td><td>Não perecível</td></tr>
+      <tr><td>Solvente 1L</td><td>21,50</td><td>30</td><td>60</td><td>180 dias após a carga</td></tr>
+    </tbody>
+  </table>
+
+  <h2>16.3 Roteiro curto de verificação</h2>
+  <ol>
+    <li>Entrar como <span class="mono">gerente</span> / <span class="mono">gerente123</span> e confirmar que o menu mostra Fornecedores, Notas, Pedidos, Funcionários e Relatórios.</li>
+    <li>Abrir o dashboard e conferir os quatro indicadores. Com a carga intacta, cimento e solvente têm validade; estoque baixo depende de o saldo já ter chegado ao mínimo.</li>
+    <li>Registrar uma venda de 1 unidade de tinta em PIX, sem escolher cliente. O histórico deve mostrar o consumidor padrão, total 185,00, e o lote da tinta deve ir de 10 para 9.</li>
+    <li>Tentar vender mais unidades do que o saldo. A API deve responder 422 e o saldo deve permanecer o mesmo.</li>
+    <li>Sair e entrar como <span class="mono">funcionario</span> / <span class="mono">func123</span>. O menu de gestão some. Acessar <span class="mono">/fornecedores</span> diretamente deve voltar ao dashboard.</li>
+    <li>Como gerente, emitir o PDF de vendas com o intervalo que inclui o dia do teste.</li>
+  </ol>
+
+  <h2>16.4 Leitura complementar no próprio repositório</h2>
+  <ul>
+    <li><span class="mono">backend/pom.xml</span> — dependências e versão.</li>
+    <li><span class="mono">backend/src/main/resources/application.yml</span> — porta, banco, JWT, Swagger e Actuator.</li>
+    <li><span class="mono">backend/src/main/resources/db/migration</span> — esquema e carga.</li>
+    <li><span class="mono">docker-compose.yml</span>, <span class="mono">backend/Dockerfile</span>, <span class="mono">frontend/Dockerfile</span> e <span class="mono">frontend/nginx.conf</span> — empacotamento.</li>
+    <li><span class="mono">http://localhost:8080/api/swagger-ui.html</span> — contrato executável, com o servidor no ar.</li>
+  </ul>
+  <p>Esta documentação corresponde à versão 1.0.0 do artefato <span class="mono">girosmart-backend</span> e do pacote <span class="mono">girosmart-frontend</span>, com o comportamento lido do código e das migrações do repositório.</p>
+</section>
+
+</body>
+</html>
